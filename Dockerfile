@@ -4,7 +4,7 @@
 #   docker build --build-arg PROJECT_DIR=samples --build-arg PROJECT=Imagiqa.Web -t sangam/demo .   (D-I)
 # rc.9 (ASVS V10.3.2): base images are pinned by digest as well as tag, so a build always starts from the same bytes;
 # Dependabot proposes the new digest when Microsoft publishes one (security updates still come from apt below).
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:fe0fd4e93bd2fbb47c883b7a6369e5c8d3db8bf01cdc5981f6ee35fbdf3ff4fb AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
 WORKDIR /src
 COPY . .
 ARG PROJECT=Sangam.Identity.Server
@@ -22,7 +22,7 @@ RUN dotnet ef migrations bundle --project src/Sangam.Identity.Infrastructure --s
 # SANGAM_CONNECTION in an env file, which the migrations' design-time factory reads, so it never appears on a command
 # line (visible to every user in the server's process list); CONNECTION still works as before:
 #   docker run --rm --env-file <file with SANGAM_CONNECTION=...> sangam/migrator
-FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:bfd912c83295ce66d4b706ebb8541b9f14259b0e76fbb88b2751f58ce2399d2e AS runtime-base
+FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:e4f02c02f087efd118ac2d279306df7ef2c686945dd9e42e53a5666564830cd7 AS runtime-base
 # Npgsql loads libgssapi_krb5 at start-up and logs an error when it is missing (V-03). R7: every build also takes the
 # Ubuntu security updates published since the base image (docs/security/dependency-scan.md).
 RUN apt-get update \
