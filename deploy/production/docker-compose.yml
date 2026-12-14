@@ -222,7 +222,7 @@ services:
   # 1 GB of memory once the signatures are loaded; database reloads are not concurrent, so memory does not double
   # (scans wait a few seconds while it reloads, and an upload in that moment is refused and can be retried).
   clamav:
-    image: clamav/clamav:1.4@sha256:cbc30de94b6e9b33ac14136ff45306cee02a1f9ae522394a3cc5b9215d1affe9
+    image: clamav/clamav:1.5@sha256:cc5dfc094ba3afcec914ce00a860e9263d24ac6625131fc69c943cdd2bae5f56
     restart: unless-stopped
     networks: [sangam-clamav]
     cap_drop: [ALL]
