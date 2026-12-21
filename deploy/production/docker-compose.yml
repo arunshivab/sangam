@@ -222,7 +222,7 @@ services:
   # 1 GB of memory once the signatures are loaded; database reloads are not concurrent, so memory does not double
   # (scans wait a few seconds while it reloads, and an upload in that moment is refused and can be retried).
   clamav:
-    image: clamav/clamav:1.4@sha256:cbc30de94b6e9b33ac14136ff45306cee02a1f9ae522394a3cc5b9215d1affe9
+    image: clamav/clamav:1.5@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
     restart: unless-stopped
     networks: [sangam-clamav]
     cap_drop: [ALL]
@@ -245,7 +245,7 @@ services:
   # volumes to that user before it starts (volumes made by an earlier release belong to root), with only the rights
   # chown needs.
   caddy-volumes:
-    image: caddy:2@sha256:504a44d7d74bd2bc28a66afc4774912fc21223ca8a67734af1c54ab2f999b489
+    image: caddy:2@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
     user: "0:0"
     entrypoint: ["chown", "-R", "1000:1000", "/data", "/config"]
     network_mode: none
